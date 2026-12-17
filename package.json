@@ -1,0 +1,14 @@
+{
+  "name": "wav-to-mp3-converter",
+  "version": "1.0.0",
+  "description": "Web application to upload WAV audio files and convert them to downloadable MP3 files using FFmpeg.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

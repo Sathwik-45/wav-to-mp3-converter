@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAV to MP3 Converter</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">Audio Studio</div>
+      <h1>WAV to MP3 Converter</h1>
+      <p class="subtitle">Upload a lossless <code>.wav</code> file, choose your bitrate, preview, and download a compact <code>.mp3</code>.</p>
+      <div id="server-status" class="status-pill" aria-live="polite">Checking converter engine…</div>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload WAV file">
+        <input id="file-input" type="file" accept=".wav,audio/wav,audio/x-wav" hidden />
+        <div class="dropzone-icon" aria-hidden="true">🎵</div>
+        <p class="dropzone-title">Drop your <code>.wav</code> file here</p>
+        <p class="dropzone-hint">or click to browse (max 100 MB)</p>
+      </div>
+
+      <div id="file-panel" class="panel hidden">
+        <div class="file-row">
+          <div>
+            <div id="file-name" class="file-name"></div>
+            <div id="file-meta" class="file-meta"></div>
+          </div>
+          <button id="clear-btn" type="button" class="btn btn-ghost">Remove</button>
+        </div>
+
+        <audio id="source-audio" class="audio-player" controls></audio>
+
+        <div class="controls-row">
+          <label class="field">
+            <span>MP3 Bitrate</span>
+            <select id="bitrate-select">
+              <option value="128k">128 kbps (Compact)</option>
+              <option value="192k" selected>192 kbps (Balanced)</option>
+              <option value="256k">256 kbps (High Quality)</option>
+              <option value="320k">320 kbps (Maximum)</option>
+            </select>
+          </label>
+
+          <button id="convert-btn" type="button" class="btn btn-primary">
+            Convert to MP3
+          </button>
+        </div>
+      </div>
+
+      <div id="error-banner" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="result-panel" class="panel result-panel hidden">
+        <div class="result-header">
+          <div>
+            <div class="result-title">Conversion Ready</div>
+            <div id="result-meta" class="file-meta"></div>
+          </div>
+          <a id="download-link" class="btn btn-success" download="converted.mp3">
+            Download MP3
+          </a>
+        </div>
+        <audio id="result-audio" class="audio-player" controls></audio>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
